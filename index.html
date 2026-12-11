@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Md Noman Khan</title>
+<meta name="claude:search" content="Personal portfolio of a mobile and full-stack engineer, styled like a product launch page on a black background. An animated intro reveals four roles one at a time, then settles on the name, portrait and a one-line summary. It covers an about section with photo, a detailed work history with impact, selected projects with real phone screens, open source and Google Summer of Code work, conference talks set in large city names, a tech specs table of skills, and contact links.">
+<link rel="artifact-thumbnail" href="img/og.jpg">
+<meta name="description" content="Md Noman Khan, mobile and full-stack engineer. SDE-2 at Tutero, speaker at DroidKaigi and FlutterCon, Google Summer of Code org admin.">
+<link rel="canonical" href="https://nomankhan.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Md Noman Khan">
+<meta property="og:url" content="https://nomankhan.me/">
+<meta property="og:title" content="Md Noman Khan · Mobile and full-stack engineer">
+<meta property="og:description" content="SDE-2 at Tutero. Speaker at DroidKaigi and FlutterCon. Google Summer of Code org admin. Apps, talks and open source work.">
+<meta property="og:image" content="https://nomankhan.me/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Md Noman Khan's name and roles beside his photo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@nomn2002">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+/* VOICE a product launch for a person: cinematic and confident, with the substance of a senior engineer's portfolio
+   IDEA a keynote about one engineer: who he is, where he has worked, what he shipped, where he speaks, his tech specs
+   PICTURE real phone screens fanned in 3D in the hero, then real screens, icons and a small live simulation inside the work
+   COLOUR true black stage, soft white and silver text, Apple-style greys; each app keeps its own glow (red, green, teal)
+   TYPE the system display face (SF on Apple devices) with Inter as the fallback; huge tight headlines, quiet grey copy
+   LAYOUT centred section titles over full-width content; two-column about and experience; stacks to one column on a phone */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mut:#86868b;--soft:#a1a1a6;--dim:#4a4a4f;--line:rgba(255,255,255,.09);--link:#2997ff;--card:#0d0d0f;--card2:#151517}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:#2997ff;color:#fff}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:8px}
+h1,h2,h3,.disp{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+.gt{background:linear-gradient(180deg,#fff 20%,#a1a1a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w{max-width:1120px;margin:0 auto;padding-inline:max(22px,4vw)}
+.lnk{color:var(--link);display:inline-flex;align-items:center;gap:4px}
+.lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:999px;background:var(--ink);color:#000;font-weight:600;font-size:16px;transition:transform .2s,background .2s}
+.pill:hover{background:#fff;transform:scale(1.03)}
+.cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:center;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.chips li{font-size:13.5px;color:#d2d2d7;border:1px solid var(--line);border-radius:999px;padding:6px 13px;line-height:1.3}
+.sec{padding:clamp(96px,14vh,150px) 0;border-top:1px solid var(--line)}
+.sec-h{font-size:clamp(40px,5.6vw,72px);text-align:center}
+.sec-sub{text-align:center;color:var(--mut);font-size:clamp(19px,2vw,24px);font-weight:500;letter-spacing:-.02em;max-width:34ch;margin:14px auto 0;line-height:1.3}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+.nav .me{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;white-space:nowrap}
+.nav .me img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#f5f5f7;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.nav .me:hover img{transform:rotate(-10deg) scale(1.08)}
+.nav nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.nav nav a{font-size:13.5px;color:#d2d2d7;padding:10px 9px;border-radius:8px}
+.nav nav a:hover{color:#fff}
+.nav nav a.say{background:var(--ink);color:#000;font-weight:600;padding:6px 14px;margin-left:8px;border-radius:999px}
+
+/* phone */
+.ph{--w:200px;position:relative;width:var(--w);aspect-ratio:600/1303;border-radius:calc(var(--w)*.165);padding:calc(var(--w)*.032);flex:none;
+  background:linear-gradient(145deg,#4a4a4f 0%,#1c1c1e 18%,#0a0a0b 50%,#1c1c1e 82%,#3a3a3e 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 0 2px rgba(0,0,0,.6),0 50px 90px -40px rgba(0,0,0,.95),0 20px 40px -20px rgba(0,0,0,.8)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(var(--w)*.135);background:#000}
+.ph::after{content:"";position:absolute;inset:calc(var(--w)*.032);border-radius:calc(var(--w)*.135);pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 32%)}
+.ph.island::before{content:"";position:absolute;z-index:2;top:calc(var(--w)*.058);left:50%;width:30%;height:calc(var(--w)*.085);transform:translateX(-50%);background:#000;border-radius:999px}
+
+/* hero: animated intro, four words then the name */
+.hero{position:relative;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 46% at 50% 28%,rgba(41,151,255,.22),transparent 72%),radial-gradient(22% 24% at 50% 24%,rgba(255,255,255,.06),transparent 70%);opacity:0;animation:light 1.8s ease 3.1s forwards}
+@keyframes light{to{opacity:1}}
+.stagearea{position:relative;min-height:min(calc(100svh - 52px),900px);display:grid;place-items:center;padding:56px 0 48px}
+.words{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.words span{grid-area:1/1;padding:0 20px;font:700 clamp(46px,9vw,124px)/1.02 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.045em;opacity:0;background:linear-gradient(180deg,#fff 20%,#a1a1a6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:word .95s cubic-bezier(.2,.7,.2,1) both}
+.words span:nth-child(1){animation-delay:.2s}
+.words span:nth-child(2){animation-delay:1s}
+.words span:nth-child(3){animation-delay:1.8s}
+.words span:nth-child(4){animation-delay:2.6s}
+@keyframes word{0%{opacity:0;transform:translateY(28px) scale(.97)}24%{opacity:1;transform:none}74%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-24px) scale(1.02)}}
+.final{position:relative;z-index:1}
+.rise,.roles4 li{opacity:0;animation:rise 1s cubic-bezier(.16,.84,.24,1) var(--d,0s) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.cut{--cw:clamp(210px,24vw,330px);position:relative;z-index:0;width:var(--cw);margin:0 auto calc(var(--cw) * -.22)}
+.cut img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 56%,transparent 95%);mask-image:linear-gradient(180deg,#000 56%,transparent 95%)}
+.hero h1{position:relative;z-index:1}
+.hero h1{font-size:clamp(52px,9.4vw,132px);letter-spacing:-.05em;line-height:.98}
+.roles4{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin:24px auto 0;padding:0;list-style:none;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.02em}
+.roles4 li+li::before{content:"·";color:var(--dim);margin:0 14px}
+.hero p.sub{margin:18px auto 0;max-width:46ch;color:var(--mut);font-size:clamp(17px,1.7vw,20px);line-height:1.45}
+.skip{all:unset;position:absolute;right:max(22px,4vw);bottom:22px;z-index:2;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:#d2d2d7;font-size:14px;animation:fadeout .4s ease 3.3s forwards}
+.skip:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.skip:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@keyframes fadeout{to{opacity:0;visibility:hidden}}
+.hero.done .words,.hero.done .skip{display:none}
+.hero.done::before,.hero.done .rise,.hero.done .roles4 li{animation:none;opacity:1;transform:none}
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+.hl div{padding:32px 18px;text-align:center}
+.hl div+div{border-left:1px solid var(--line)}
+.hl b{display:block;font:700 clamp(38px,4.6vw,60px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.04em}
+.hl span{display:block;margin-top:8px;color:var(--mut);font-size:15px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:start}
+.about>.pic{grid-column:2;grid-row:1}
+.about>div:not(.pic){grid-column:1;grid-row:1}
+.pic{position:sticky;top:96px;border-radius:32px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 1px var(--line),0 60px 120px -60px rgba(41,151,255,.35)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.about h2{font-size:clamp(40px,5.4vw,68px)}
+.about .lede{font-size:clamp(21px,2.2vw,27px);line-height:1.32;font-weight:600;letter-spacing:-.02em;color:var(--soft);margin:22px 0 0}
+.about .lede b{color:var(--ink);font-weight:600}
+.about p.body{color:var(--mut);margin:18px 0 0;max-width:60ch}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:36px 0 0;border-top:1px solid var(--line)}
+.facts dt,.facts dd{padding:14px 0;border-bottom:1px solid var(--line);margin:0}
+.facts dt{color:var(--mut);font-size:15px;padding-right:28px;white-space:nowrap}
+.facts dd{font-size:16px}
+
+/* experience */
+.xp{margin-top:64px;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:20px clamp(28px,5vw,72px);padding:44px 0;border-bottom:1px solid var(--line)}
+.job .co{font:700 clamp(28px,3vw,40px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.035em}
+.job .where{color:var(--mut);font-size:15px;margin-top:8px}
+.roles{display:grid;gap:6px;margin-top:18px}
+.roles div{display:flex;justify-content:space-between;gap:12px;font-size:15.5px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.roles b{font-weight:600}
+.roles span{color:var(--mut);white-space:nowrap}
+.job .stat{margin-top:22px}
+.job .stat b{display:block;font:700 44px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.04em}
+.job .stat span{color:var(--mut);font-size:14.5px}
+.job .sum{margin:0;font-size:clamp(18px,1.7vw,21px);line-height:1.4;font-weight:500;letter-spacing:-.015em;color:var(--soft)}
+.imp{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.imp li{position:relative;padding-left:22px;color:#d2d2d7;font-size:16px}
+.imp li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.85}
+.job.sm{padding:30px 0}
+.job.sm .co{font-size:clamp(22px,2.2vw,28px)}
+.job.sm .imp li{font-size:15.5px}
+
+/* work */
+.feat2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:64px}
+.ls{--glow:rgba(255,59,48,.34);--hue:#ff6961}
+.sk{--glow:rgba(46,140,92,.42);--hue:#7fd4a2}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:translate .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.tile:hover{translate:0 -4px;border-color:rgba(255,255,255,.18)}
+.tile.full{grid-column:1/-1}
+.tile .txt{padding:28px 28px 24px}
+.tile .kind{color:var(--mut);font-size:14px}
+.tile b{font:700 clamp(23px,2.2vw,28px)/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;display:block;margin-top:6px}
+.tile p{color:var(--mut);margin:10px 0 0;font-size:15.5px}
+.tile .lnk{margin-top:14px;font-size:15.5px}
+.tile .vis{margin-top:auto;position:relative;overflow:hidden}
+.tile .vis img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .vis img{transform:scale(1.03)}
+.tile.full .vis{aspect-ratio:16/5}
+.tile .vis.shot{aspect-ratio:16/10;margin-inline:28px;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0}
+.tile.kw .vis.shot img{object-position:center}
+.tile.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:end}
+.tile.split .txt{padding:36px 34px 34px;align-self:center}
+.tile.split b{font-size:clamp(28px,3vw,40px)}
+.tile.split .vis.shot{margin:34px 34px 34px 0;aspect-ratio:16/10;align-self:center;border-radius:14px;border-bottom:1px solid var(--line)}
+.tile .mini{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.tile .mini li{position:relative;padding-left:16px;color:#d2d2d7;font-size:15px}
+.tile .mini li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.8}
+.tile.split .lnk{display:flex;width:max-content;margin-top:16px}
+.tile.app{position:relative}
+.tile.app::before{content:"";position:absolute;inset:auto -20% -10% -20%;height:70%;background:radial-gradient(50% 60% at 50% 72%,var(--glow),transparent 72%);pointer-events:none}
+.tile.app .txt{position:relative;display:flex;flex-direction:column;flex:1 0 auto}
+.tile.app b{font-size:clamp(28px,3vw,40px)}
+.tile.app .txt{padding:34px 34px 8px}
+.tile.app .mini{flex:1 0 auto;align-content:start}
+.tile .kind .ico{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tile .links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px}
+.tile .links .lnk{margin-top:0}
+.tile.app .pair{--pw:clamp(120px,13vw,170px);position:relative;display:flex;justify-content:center;align-items:flex-end;gap:14px;height:calc(var(--pw) * 1.22);margin-top:22px}
+.tile.app .pair .ph{--w:var(--pw);margin-bottom:calc(var(--w) * -1.05)}
+.tile.app .pair .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile.app .pair .ph+.ph{transform:translateY(32px)}
+.tile.app:hover .pair .ph:first-child{transform:translateY(-8px)}
+.tile.app:hover .pair .ph+.ph{transform:translateY(22px)}
+.tile.split.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.tile.split.rev .vis.shot{order:-1;margin:34px 0 34px 34px}
+.tile code{display:inline-block;margin-top:14px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d2d2d7;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.tile.sdk{background:radial-gradient(80% 90% at 100% 0%,#2a1c0c,transparent 60%),var(--card)}
+.tile.sdk .big{font:700 clamp(72px,7vw,120px)/.82 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.05em;padding:0 28px 26px;margin-top:auto;background:linear-gradient(180deg,#ffd29a,#b9772d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile.sim{background:radial-gradient(70% 60% at 50% 100%,rgba(41,151,255,.20),transparent 70%),var(--card)}
+.tile.sim svg{display:block;width:100%;height:200px;margin-top:auto}
+.tile.sim .bob{transform-box:view-box;animation:swing ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+
+/* open source */
+.oss{text-align:center}
+.oss .num{font:700 clamp(96px,16vw,210px)/.9 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.06em;margin-top:36px}
+.oss .tag{margin:12px auto 0;max-width:30ch;font-size:clamp(20px,2.2vw,27px);font-weight:600;letter-spacing:-.02em;color:var(--mut);line-height:1.25}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:64px auto 0;max-width:1000px;position:relative}
+.steps::before{content:"";position:absolute;top:7px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,var(--dim),#fff)}
+.steps div{position:relative;padding:30px 8px 0}
+.steps div::before{content:"";position:absolute;top:0;left:50%;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#000;border:2px solid #d2d2d7}
+.steps div:nth-child(3)::before{background:#fff;border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.steps b{display:block;font-size:19px;letter-spacing:-.02em}
+.steps span{display:block;color:var(--mut);font-size:15px;max-width:22ch;margin:2px auto 0}
+.ossg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:72px;text-align:left}
+.ossg .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.ossg .card b{display:block;font:700 clamp(30px,3vw,40px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.04em}
+.ossg .card span{display:block;color:var(--mut);margin-top:10px;font-size:15.5px}
+.prs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:40px}
+.prs a{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14.5px;color:#d2d2d7;min-height:44px;display:inline-flex;align-items:center;transition:border-color .2s,color .2s}
+.prs a:hover{border-color:#fff;color:#fff}
+
+/* speaking */
+.list{margin-top:56px;border-top:1px solid var(--line)}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:8px 40px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.tk .city{font:700 clamp(44px,7vw,96px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.05em;overflow:hidden;padding:.08em 0 .2em;margin:-.08em 0 -.2em}
+.tk .city span{display:inline-block;font-size:inherit;margin-top:0;color:transparent;padding-bottom:.2em;margin-bottom:-.2em;background:linear-gradient(90deg,var(--ink) 42%,var(--dim) 58%);background-size:240% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .8s cubic-bezier(.2,.7,.2,1)}
+.tk:hover .city span{background-position:0 0}
+.tk b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.3}
+.tk span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.tk .lnk{font-size:15px;margin-top:8px}
+
+/* specs */
+.specs{margin-top:56px;border-top:1px solid var(--line)}
+.spec{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:8px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+.spec h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.025em}
+.spec p{margin:0;color:#d2d2d7}
+.spec p span{color:var(--mut)}
+
+/* footer */
+.foot{padding:clamp(110px,16vh,180px) 0 40px;border-top:1px solid var(--line);text-align:center;background:radial-gradient(50% 60% at 50% 100%,#14141a,transparent 70%)}
+.foot img{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 28px;background:#f5f5f7;box-shadow:0 0 0 1px var(--line)}
+.js .foot img.rv{transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,.84,.24,1),rotate .5s cubic-bezier(.34,1.56,.64,1),scale .5s cubic-bezier(.34,1.56,.64,1)}
+.foot img:hover{rotate:-8deg;scale:1.06}
+.foot h2{font-size:clamp(46px,7.4vw,100px)}
+.foot .tag{margin:16px auto 0;color:var(--mut);font-size:clamp(19px,2vw,24px);font-weight:500;max-width:36ch}
+.copy{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:999px;background:var(--ink);color:#000;font-weight:600;font-size:16px;transition:transform .2s}
+.copy:hover{transform:scale(1.03)}
+.copy:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;margin-top:28px}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:96px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:left}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,.84,.24,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .tile.rv{transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,.84,.24,1),translate .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+
+/* motion: quiet, one signature each */
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(41,151,255,.85));transform:scaleX(var(--p,0));transform-origin:left center;pointer-events:none}
+.nav nav{position:relative}
+.nav nav a{transition:color .3s}
+.nav nav a.on{color:#fff}
+.nav .ind{position:absolute;left:0;bottom:5px;height:1.5px;width:0;border-radius:2px;background:#fff;opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.nav nav a.say{transition:transform .2s,background .2s}
+.nav nav a.say:hover{transform:scale(1.04);background:#fff}
+.hero.done::before{animation:breathe 10s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+.sh{width:fit-content;max-width:100%;background-image:linear-gradient(100deg,transparent 43%,#fff 50%,transparent 57%),linear-gradient(180deg,#fff 20%,#a1a1a6 100%);background-size:250% 100%,100% 100%;background-repeat:no-repeat;background-position:117% 0,0 0}
+.sec-h.sh,.hero h1.sh,.foot h2.sh,.oss .num.sh{margin-left:auto;margin-right:auto}
+.js .sh.in,.js .in .sh{animation:sheen 1.9s cubic-bezier(.45,0,.2,1) .45s both}
+.hero h1.sh{animation:rise 1s cubic-bezier(.16,.84,.24,1) var(--d,0s) forwards,sheen 1.9s cubic-bezier(.45,0,.2,1) calc(var(--d,0s) + .75s) both}
+.hero.done h1.sh{animation:sheen 1.9s cubic-bezier(.45,0,.2,1) .4s both}
+@keyframes sheen{from{background-position:117% 0,0 0}to{background-position:-17% 0,0 0}}
+.js .bl{filter:blur(10px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,.84,.24,1),filter 1.2s cubic-bezier(.16,.84,.24,1)}
+.js .bl.in,.js .in .bl{filter:none}
+.js .stag>*{--dl:calc(var(--i,0) * var(--step,80ms) + 100ms);opacity:0;translate:0 14px;transition:opacity .6s ease var(--dl),translate .9s cubic-bezier(.16,.84,.24,1) var(--dl)}
+.js .stag.in>*{opacity:1;translate:none}
+.js .chips.stag{--step:45ms}
+.js .prs.stag>a{transition:opacity .6s ease var(--dl),translate .9s cubic-bezier(.16,.84,.24,1) var(--dl),border-color .2s,color .2s}
+.js .ossg.stag>.card{transition:opacity .6s ease var(--dl),translate .9s cubic-bezier(.16,.84,.24,1) var(--dl),border-color .3s}
+.js .steps.rv::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.5s cubic-bezier(.65,0,.35,1) .25s}
+.js .steps.rv.in::before{transform:none}
+.js .steps.rv>div{opacity:0;translate:0 10px;transition:opacity .6s ease,translate .8s cubic-bezier(.16,.84,.24,1)}
+.js .steps.rv>div:nth-child(1){transition-delay:.3s}
+.js .steps.rv>div:nth-child(2){transition-delay:.65s}
+.js .steps.rv>div:nth-child(3){transition-delay:1s}
+.js .steps.rv>div:nth-child(4){transition-delay:1.35s}
+.js .steps.rv.in>div{opacity:1;translate:none}
+.js .steps.rv.in>div:nth-child(3)::before{animation:ping 1.2s ease 1.2s both}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(255,255,255,.4)}to{box-shadow:0 0 0 6px rgba(255,255,255,.12)}}
+.tile>*,.ossg .card>*{position:relative;z-index:1}
+.ossg .card{position:relative;overflow:hidden}
+.ossg .card:hover{border-color:rgba(255,255,255,.18)}
+.tile::after,.ossg .card::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.065),transparent 65%);opacity:0;transition:opacity .45s}
+.tile:hover::after,.ossg .card:hover::after{opacity:1}
+.js .tile.rv .vis img{scale:1.06;transition:transform .8s cubic-bezier(.2,.7,.2,1),scale 1.8s cubic-bezier(.16,.84,.24,1)}
+.js .tile.rv.in .vis img{scale:1}
+.js .pic.rv img{scale:1.1;transition:scale 2s cubic-bezier(.16,.84,.24,1)}
+.js .pic.rv.in img{scale:1}
+.lnk .ar{display:inline-block;transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+.lnk:hover .ar,a.tile:hover .lnk .ar{translate:3px 0}
+.js .tk.rv .city span{transform:translateY(112%);transition:background-position .8s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.16,.84,.24,1) .12s}
+.js .tk.rv.in .city span{transform:none}
+.copy.ok{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{40%{transform:scale(.95)}100%{transform:scale(1)}}
+
+@media (max-width:980px){
+  .nav nav a:not(.say){padding:10px 6px}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .pic{position:relative;top:0;max-width:420px;aspect-ratio:1/1}
+  .about>.pic,.about>div:not(.pic){grid-column:auto;grid-row:auto}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .feat2{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile.kw{grid-column:1/-1}
+  .tile.split{grid-template-columns:minmax(0,1fr)}
+  .tile.split .vis.shot{margin:0 28px 28px}
+  .tile.split.rev .vis.shot{order:0;margin:0 28px 28px}
+  .ossg{grid-template-columns:minmax(0,1fr)}
+  .tk{grid-template-columns:minmax(0,1fr)}
+  .spec{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){.nav nav a:not(.say),.nav .ind{display:none}}
+@media (max-width:640px){
+  .hl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hl div:nth-child(3){border-left:0}
+  .hl div:nth-child(n+3){border-top:1px solid var(--line)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .tile.full .vis{aspect-ratio:16/9}
+  .steps{grid-template-columns:minmax(0,1fr);gap:28px;text-align:left;max-width:340px}
+  .steps::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--dim),#fff)}
+  .steps div{padding:0 0 0 36px}.steps div::before{left:0;margin-left:0;top:4px}
+  .steps span{margin:2px 0 0}
+  .roles div{flex-wrap:wrap}
+  .js .steps.rv::before{transform:scaleY(0);transform-origin:center top}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .tile.sim .bob{animation:none}
+  .words,.skip{display:none}
+  .hero::before,.rise,.roles4 li{animation:none;opacity:1;transform:none}
+  .tile,.tile .vis img,.tk .city,.pill,.copy{transition:none}
+  .tile.app .pair .ph{transition:none}
+  .js .tile.rv{transition:none}
+  .tile:hover{translate:none}
+  .tile.app:hover .pair .ph:first-child{transform:none}
+  .tile.app:hover .pair .ph+.ph{transform:translateY(32px)}
+  .js .stag>*{opacity:1;translate:none;transition:none}
+  .js .bl{filter:none}
+  .js .sh.in,.js .in .sh,.hero h1.sh,.hero.done h1.sh{animation:none}
+  .js .steps.rv::before{transform:none;transition:none}
+  .js .steps.rv>div{opacity:1;translate:none;transition:none}
+  .js .steps.rv.in>div:nth-child(3)::before{animation:none}
+  .js .tile.rv .vis img,.js .pic.rv img{scale:1;transition:none}
+  .js .tk.rv .city span{transform:none;transition:none}
+  .tk .city span{transition:none}
+  .hero.done::before{animation:none}
+  .lnk .ar,.nav .ind,.nav nav a{transition:none}
+  .tile::after,.ossg .card::after{display:none}
+  .copy.ok{animation:none}
+  .nav .me img{transition:none}
+  .nav .me:hover img{transform:none}
+  .foot img:hover{rotate:none;scale:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="w">
+    <a class="me" href="#top"><img src="img/mascot.png" width="30" height="30" alt="">Noman Khan</a>
+    <nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#speaking">Speaking</a><a href="#skills">Skills</a><a class="say" href="#contact">Say hi</a><span class="ind" aria-hidden="true"></span></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="stagearea">
+      <div class="words" aria-hidden="true"><span>Mobile engineer.</span><span>Full-stack builder.</span><span>Speaker.</span><span>Open source admin.</span></div>
+      <div class="w final">
+        <div class="cut rise" style="--d:3.2s"><img src="img/hero-cutout.webp" width="897" height="960" alt="Md Noman Khan smiling, wearing a speaker lanyard"></div>
+        <h1 class="gt rise sh" style="--d:3.45s">Md Noman Khan</h1>
+        <ul class="roles4" aria-label="What I do"><li style="--d:3.65s">Mobile engineer</li><li style="--d:3.75s">Full-stack builder</li><li style="--d:3.85s">Speaker</li><li style="--d:3.95s">Open source admin</li></ul>
+        <p class="sub rise" style="--d:4.05s">SDE-2 at Tutero, formerly on the founding team at Snipe. Speaker at DroidKaigi and FlutterCon. Google Summer of Code org admin.</p>
+        <div class="cta rise" style="--d:4.2s"><a class="pill" href="#work">See my work</a><a class="lnk" href="#about">Read my story <span class="ar" aria-hidden="true">›</span></a></div>
+      </div>
+      <button class="skip" type="button" id="skip">Skip intro</button>
+    </div>
+    <div class="w">
+      <div class="hl stag">
+        <div><b class="gt" data-to="4" data-suf="+">4+</b><span>years shipping mobile apps</span></div>
+        <div><b class="gt" data-to="875">875</b><span>pull requests merged at Tutero</span></div>
+        <div><b class="gt" data-to="500" data-suf="+">500+</b><span>open source PRs reviewed</span></div>
+        <div><b class="gt" data-to="4">4</b><span>conference talks, 3 countries</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="ab-h">
+    <div class="w about">
+      <div class="pic rv"><img src="img/about.jpg" alt="Md Noman Khan speaking at a podium at a Flutter conference"></div>
+      <div class="rv">
+        <h2 id="ab-h" class="gt bl sh">Hi, I'm Noman.</h2>
+        <p class="lede">I grew up in Bihar, fell for Flutter in college, and now build <b>mobile products end to end</b>: the app, the native layer under it and the services behind it.</p>
+        <p class="body">I joined Talawa at the Palisadoes Foundation as a Google Summer of Code contributor in 2022 and never left; today I help run it as an org admin. I was on the founding team at Snipe, where I led a games SDK for Burger King's Cricket World Cup campaign, and since 2024 I've worked across the whole stack at Tutero, from Flutter apps to Go services.</p>
+        <p class="body">I like the hard edges of mobile: process death, background work, offline-first data and embedding Flutter in native apps. That's what I speak about, from Tokyo to Berlin. On the side, I ship apps of my own.</p>
+        <dl class="facts">
+          <dt>Now</dt><dd>SDE-2 at Tutero, remote with a team in Melbourne</dd>
+          <dt>Based in</dt><dd>India</dd>
+          <dt>Experience</dt><dd>4+ years, from intern to SDE-2</dd>
+          <dt>I write</dt><dd>Dart, Go, TypeScript, Kotlin and Swift</dd>
+          <dt>Education</dt><dd>B.Tech in Computer Science, Galgotias University, 2023</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="xp-h">
+    <div class="w">
+      <h2 id="xp-h" class="sec-h gt rv bl sh">Experience.</h2>
+      <p class="sec-sub rv">From an internship to the founding team of a start-up to SDE-2.</p>
+      <div class="xp">
+        <article class="job rv">
+          <div>
+            <div class="co">Tutero</div>
+            <div class="where">Remote, with a team in Melbourne · Sep 2024 – now</div>
+            <div class="roles"><div><b>SDE-2</b><span>Sep 2026 – now</span></div><div><b>Full Stack SDE</b><span>Sep 2024 – Aug 2026</span></div></div>
+            <div class="stat"><b class="gt" data-to="875">875</b><span>merged pull requests</span></div>
+          </div>
+          <div>
+            <p class="sum">Tutero builds lesson, worksheet and slide tools for teachers in Australia and the US. I work across the Flutter apps, the TypeScript and React web front end, and Go services.</p>
+            <ul class="imp">
+              <li>Built the worksheet creator and question builder in Flutter, with AI question generation and rich-text editing.</li>
+              <li>Designed Go services that generate worksheets from large, media-rich content, cutting processing latency.</li>
+              <li>Built the engine behind live maths, physics and computer-science simulations that run inside lesson slides, in 2D and 3D.</li>
+              <li>Shipped subscriptions on iOS and Android with RevenueCat, along with App Tracking Transparency and install attribution.</li>
+              <li>Made heavy worksheets load faster and export cleanly to PDF, PPTX and Google Slides.</li>
+              <li>Write high- and low-level designs, and maintain the shared Flutter packages the apps are built on, including their move to WebAssembly.</li>
+            </ul>
+            <ul class="chips stag"><li>Flutter</li><li>Go</li><li>TypeScript</li><li>React</li><li>three.js</li><li>RevenueCat</li><li>WebAssembly</li></ul>
+          </div>
+        </article>
+        <article class="job rv">
+          <div>
+            <div class="co">Snipe</div>
+            <div class="where">Bengaluru · founding team · Dec 2022 – Sep 2024</div>
+            <div class="roles"><div><b>SDE-1</b><span>2023 – 2024</span></div><div><b>Flutter Developer Intern</b><span>2022 – 2023</span></div></div>
+          </div>
+          <div>
+            <p class="sum">A gamification start-up that puts mini games and rewards inside other companies' apps. I joined as an intern and helped shape the product from the start.</p>
+            <ul class="imp">
+              <li>Led the SDK behind Burger King's Cricket World Cup 2023 gamification campaign.</li>
+              <li>Built interactive games with Flame and Rive.</li>
+              <li>Embedded Flutter in native Android and iOS apps with Add-to-App, and cut screen start time with engine caching.</li>
+              <li>Published <a class="lnk" href="https://pub.dev/packages/snipe_sdk_flutter">snipe_sdk_flutter</a> and <a class="lnk" href="https://pub.dev/packages/snipe_gamification">snipe_gamification</a> on pub.dev, and contributed to the iOS SDK.</li>
+            </ul>
+            <ul class="chips stag"><li>Flutter</li><li>Flame</li><li>Rive</li><li>Kotlin</li><li>Swift</li><li>Add-to-App</li></ul>
+          </div>
+        </article>
+        <article class="job sm rv">
+          <div>
+            <div class="co">Google Summer of Code</div>
+            <div class="where">Contributor, The Palisadoes Foundation · May – Sep 2022</div>
+          </div>
+          <div>
+            <ul class="imp">
+              <li>Built member management in the Talawa app with an MVVM architecture.</li>
+              <li>Added real-time notifications for new membership requests.</li>
+              <li>Raised test coverage to 72% with unit tests written in Mockito.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job sm rv">
+          <div>
+            <div class="co">Swevens Immersive Studio</div>
+            <div class="where">Frontend Developer Intern · Aug – Sep 2021</div>
+          </div>
+          <div>
+            <ul class="imp">
+              <li>Built the whole front end of a Flutter app, including a 3D viewer, with Firebase sign-in and media uploads.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work" aria-labelledby="wk-h">
+    <div class="w">
+      <h2 id="wk-h" class="sec-h gt rv bl sh">Selected work.</h2>
+      <div class="feat2">
+        <div class="tile app ls rv">
+          <div class="txt"><div class="kind"><img class="ico" src="img/icon-lastseen.png" alt="">My own app · iOS · 2026</div><b>Last Seen</b><p>A murder mystery you solve from the victim's phone.</p>
+            <ul class="mini"><li>Cases adapt names, places and money to 9 countries</li><li>A test proves every case is solvable in every region</li><li>No loot boxes, paid hints or fake timers</li></ul>
+            <div class="links"><a class="lnk" href="https://apps.apple.com/app/id6845125017">Get it on the App Store <span class="ar" aria-hidden="true">›</span></a></div></div>
+          <div class="pair"><div class="ph island"><img src="img/lastseen-1.jpg" alt="The victim's lock screen" loading="lazy"></div><div class="ph island"><img src="img/lastseen-3.jpg" alt="Cold case with suspects' alibis" loading="lazy"></div></div>
+        </div>
+        <div class="tile app sk rv">
+          <div class="txt"><div class="kind"><img class="ico" src="img/icon-solokoala.png" alt="">My own app · iOS and API · 2026</div><b>SoloKoala</b><p>A travel companion for people travelling alone.</p>
+            <ul class="mini"><li>Tap a mood, get one good place nearby, with the walk and closing time</li><li>Check in, collect stamps, and get a journal of the trip</li><li>Runs on a Cloudflare Worker and D1, with OpenStreetMap maps</li></ul>
+            <div class="links"><a class="lnk" href="https://apps.apple.com/app/id6835358346">Get it on the App Store <span class="ar" aria-hidden="true">›</span></a><a class="lnk" href="https://solokoala.com">Website <span class="ar" aria-hidden="true">›</span></a></div></div>
+          <div class="pair"><div class="ph"><img src="img/sk-ask.jpg" alt="Chat suggesting a nearby cafe" loading="lazy"></div><div class="ph"><img src="img/sk-map.jpg" alt="Map of nearby picks" loading="lazy"></div></div>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="tile full split rev rv" href="https://gsocpilot.com">
+          <div class="txt"><div class="kind">My own product · Web</div><b>GSoC Pilot</b><p>Helps students pick the right Google Summer of Code organisation with real data instead of guesswork, then get their proposal reviewed by someone who has been on the mentor side.</p>
+            <ul class="mini"><li>Every GSoC org since 2016: slot history, past projects and where mentors talk</li><li>217 accepted proposals to learn from, plus a shortlist and application tracker</li><li>Built with Next.js and Supabase, with paid passes through Razorpay</li></ul>
+            <span class="lnk">Visit gsocpilot.com <span class="ar" aria-hidden="true">›</span></span></div>
+          <div class="vis shot"><img src="img/gsocpilot.jpg" alt="GSoC Pilot home page with org finder and mentor chat" loading="lazy"></div>
+        </a>
+        <div class="tile sdk rv">
+          <div class="txt"><div class="kind">Work · Snipe</div><b>Games SDK for Burger King</b><p>Mini games and rewards inside Burger King's Cricket World Cup 2023 app, shipped as a Flutter SDK embedded in native code.</p></div>
+          <div class="big" aria-hidden="true">SDK</div>
+        </div>
+        <a class="tile sim rv" href="https://tutero.com">
+          <div class="txt"><div class="kind">Work · Tutero</div><b>Live simulations</b><p>An engine that runs maths, physics and computer-science simulations inside lesson slides, in 2D and 3D.</p><span class="lnk">tutero.com <span class="ar" aria-hidden="true">›</span></span></div>
+          <svg id="sim" viewBox="0 0 360 200" aria-hidden="true"></svg>
+        </a>
+        <a class="tile kw rv" href="https://kickwall-3d-store.netlify.app">
+          <div class="txt"><div class="kind">Personal · Web</div><b>Kickwall</b><p>A sneaker store you walk through in the browser: 83 shoes, 18 brands and a camera that plans its own path. Built with three.js.</p><span class="lnk">Walk the store <span class="ar" aria-hidden="true">›</span></span></div>
+          <div class="vis shot"><img src="img/kickwall.jpg" alt="Kickwall 3D store with brand walls" loading="lazy"></div>
+        </a>
+        <a class="tile full split rv" href="https://github.com/noman2002/homebrew-agent-floor">
+          <div class="txt"><div class="kind">Personal · developer tool for macOS</div><b>Agent Floor</b><p>Every Claude Code session on your Mac becomes a character in a pixel office. When one needs permission, it lands in a single "Needs you" queue you can answer from your desk or your phone.</p>
+            <ul class="mini"><li>Local-first: a Node server with SQLite, nothing leaves the machine</li><li>Preact web app that installs on your phone as a PWA</li><li>Shipped through Homebrew with versioned releases</li></ul>
+            <code>brew install noman2002/agent-floor/agent-floor</code><span class="lnk">View on GitHub <span class="ar" aria-hidden="true">›</span></span></div>
+          <div class="vis shot"><img src="img/agentfloor-dark.jpg" alt="Agent Floor pixel office with agents at their desks and a Needs you queue" loading="lazy"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec oss" id="open-source" aria-labelledby="os-h">
+    <div class="w">
+      <h2 id="os-h" class="sec-h gt rv bl sh">Open source.</h2>
+      <p class="sec-sub rv">With the Palisadoes Foundation since 2022, from a first pull request to running its Google Summer of Code program.</p>
+      <div class="num gt rv bl sh" data-to="500" data-suf="+">500+</div>
+      <p class="tag rv">pull requests reviewed on Talawa, an open source platform for community organisations.</p>
+      <div class="steps rv">
+        <div><b>2022</b><span>GSoC contributor on the Talawa app</span></div>
+        <div><b>2023</b><span>GSoC and Outreachy mentor</span></div>
+        <div><b>2024</b><span>Org admin, running GSoC for the org</span></div>
+        <div><b>Oct 2024</b><span>GSoC Mentor Summit, Mountain View</span></div>
+      </div>
+      <div class="ossg stag">
+        <div class="card"><b class="gt" data-to="20" data-suf="+">20+</b><span>contributors mentored over three Google Summer of Code years.</span></div>
+        <div class="card"><b class="gt" data-to="10" data-suf="+">10+</b><span>enhancements and security fixes to CircuitVerse's Flutter app.</span></div>
+        <div class="card"><b class="gt" data-to="5">5</b><span>Flutter sessions with Google Developer Experts for 20+ student developer clubs, in 2022.</span></div>
+      </div>
+      <div class="prs stag">
+        <a href="https://github.com/PalisadoesFoundation/talawa/pull/3369">talawa #3369: auth refresh and pagination</a>
+        <a href="https://github.com/rlch/katex-rs/pull/1">katex-rs #1: SVG fix in Rust</a>
+        <a href="https://github.com/MathGaps/emoji_picker_flutter/pull/2">emoji_picker_flutter #2: WebAssembly</a>
+        <a href="https://github.com/noman2002">github.com/noman2002</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="speaking" aria-labelledby="tk-h">
+    <div class="w">
+      <h2 id="tk-h" class="sec-h gt rv bl sh">On stage.</h2>
+      <p class="sec-sub rv">Talks about the places where cross-platform code meets the platform underneath.</p>
+      <div class="list">
+        <div class="tk rv"><div class="city"><span>Berlin</span></div><div><b>Background Execution in Flutter: Fighting Android's Process Death, Foreground Services &amp; WorkManager</b><span>next.app devCon (FlutterCon Berlin) · October 2026</span></div></div>
+        <div class="tk rv"><div class="city"><span>Bengaluru</span></div><div><b>Add-to-App</b><span>FlutterCon India · December 2025</span></div></div>
+        <div class="tk rv"><div class="city"><span>Tokyo</span></div><div><b>Surviving Network Failures: Building Resilient Offline-First Flutter Apps</b><span>DroidKaigi 2025 · September 2025</span><a class="lnk" href="https://2025.droidkaigi.jp/en/timetable/923086/">Session <span class="ar" aria-hidden="true">›</span></a></div></div>
+        <div class="tk rv"><div class="city"><span>Tokyo</span></div><div><b>Bridging the Gap: Understanding Method Channels for Flutter and Native Communication</b><span>DroidKaigi 2024 · September 2024</span><a class="lnk" href="https://2024.droidkaigi.jp/en/timetable/687375/">Session <span class="ar" aria-hidden="true">›</span></a></div></div>
+      </div>
+      <div class="cta"><a class="lnk" href="https://sessionize.com/nomankhan">Speaker profile on Sessionize <span class="ar" aria-hidden="true">›</span></a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="skills" aria-labelledby="sp-h">
+    <div class="w">
+      <h2 id="sp-h" class="sec-h gt rv bl sh">Tech specs.</h2>
+      <div class="specs">
+        <div class="spec rv"><h3>Mobile</h3><p>Flutter, Dart, Kotlin, Swift. <span>Add-to-App, platform channels, background execution, offline-first data, store releases.</span></p></div>
+        <div class="spec rv"><h3>Backend</h3><p>Go, TypeScript, Node.js. <span>REST, GraphQL and WebSocket APIs, Cloudflare Workers.</span></p></div>
+        <div class="spec rv"><h3>Data</h3><p>PostgreSQL, Supabase, Firebase. <span>MongoDB, SQLite and D1.</span></p></div>
+        <div class="spec rv"><h3>Web</h3><p>React, three.js, WebAssembly. <span>Flutter web and dart2wasm.</span></p></div>
+        <div class="spec rv"><h3>Games and motion</h3><p>Flame, Rive. <span>Godot.</span></p></div>
+        <div class="spec rv"><h3>AI</h3><p>LLM tool calling and retrieval (RAG). <span>AI question generation and editing features in production.</span></p></div>
+        <div class="spec rv"><h3>Shipping</h3><p>App Store and Google Play, TestFlight, RevenueCat. <span>GitHub Actions, unit tests with Mockito.</span></p></div>
+        <div class="spec rv"><h3>Ways of working</h3><p>High- and low-level design docs, code review at scale. <span>Mentoring and running open source programs.</span></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="w">
+    <img class="rv" src="img/mascot-lg.png" width="88" height="88" alt="Cartoon avatar of Md Noman Khan">
+    <h2 class="gt rv bl sh">Let's build something.</h2>
+    <p class="tag rv">For a talk, an open source project or a good mobile problem.</p>
+    <div class="cta rv"><button class="copy" type="button" id="copy"><span id="mail">nomn2002@gmail.com</span></button></div>
+    <div class="soc stag">
+      <a class="lnk" href="https://github.com/noman2002">GitHub <span class="ar" aria-hidden="true">›</span></a>
+      <a class="lnk" href="https://www.linkedin.com/in/noman--khan/">LinkedIn <span class="ar" aria-hidden="true">›</span></a>
+      <a class="lnk" href="https://x.com/nomn2002">X <span class="ar" aria-hidden="true">›</span></a>
+      <a class="lnk" href="https://sessionize.com/nomankhan">Sessionize <span class="ar" aria-hidden="true">›</span></a>
+    </div>
+    <div class="fine rv"><span>Md Noman Khan · India</span><span>Screens are from the live apps.</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // staggered groups: each child gets its place in line
+  document.querySelectorAll('.stag').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+  // reveal; things that arrive together come in one after another
+  const io = new IntersectionObserver(es => {
+    const hits = es.filter(e => e.isIntersecting).map(e => e.target);
+    hits.sort((a, b) => {
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return Math.abs(ra.top - rb.top) > 4 ? ra.top - rb.top : ra.left - rb.left;
+    });
+    hits.forEach((el, i) => {
+      io.unobserve(el);
+      const d = Math.min(i, 5) * 90;
+      if (d && !reduce) {
+        el.style.transitionDelay = d + 'ms';
+        setTimeout(() => { el.style.transitionDelay = ''; }, d + 1400);
+      }
+      el.classList.add('in');
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  document.querySelectorAll('.rv, .stag').forEach(el => io.observe(el));
+
+  const hero = document.getElementById('hero');
+  const finish = () => { hero.classList.add('done'); try { sessionStorage.setItem('introSeen', '1'); } catch (err) {} };
+  let seen = false;
+  try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (err) {}
+  if (reduce || seen) { hero.classList.add('done'); }
+  else {
+    const timer = setTimeout(finish, 5400);
+    document.getElementById('skip').addEventListener('click', () => { clearTimeout(timer); finish(); });
+    hero.addEventListener('click', e => { if (!e.target.closest('a,button')) { clearTimeout(timer); finish(); } });
+  }
+
+  const counter = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      counter.unobserve(e.target);
+      if (reduce) return;
+      const el = e.target, to = +el.dataset.to, suf = el.dataset.suf || '';
+      const t0 = performance.now(), dur = 1400;
+      const step = t => {
+        const k = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .6 });
+  document.querySelectorAll('[data-to]').forEach(el => counter.observe(el));
+
+  const sim = document.getElementById('sim');
+  if (sim) {
+    const n = 11, x0 = 62, x1 = 298, py = 18, parts = [`<line x1="${x0 - 14}" y1="${py}" x2="${x1 + 14}" y2="${py}" stroke="#3a3a3e" stroke-width="3" stroke-linecap="round"/>`];
+    for (let i = 0; i < n; i++) {
+      const x = x0 + (x1 - x0) * i / (n - 1), L = 92 + i * 6.5, half = (24 / (20 + i)).toFixed(3);
+      parts.push(`<g class="bob" style="transform-origin:${x}px ${py}px;animation-duration:${half}s"><line x1="${x}" y1="${py}" x2="${x}" y2="${py + L}" stroke="#3a3a3e" stroke-width="1.2"/><circle cx="${x}" cy="${py + L}" r="7" fill="#2997ff" fill-opacity="${(.45 + .55 * i / (n - 1)).toFixed(2)}"/></g>`);
+    }
+    sim.innerHTML = parts.join('');
+  }
+
+  // nav: the section you are in, and how far down the page you are
+  const nav = document.querySelector('.nav'), ind = nav.querySelector('.ind');
+  const links = new Map([...nav.querySelectorAll('nav a:not(.say)')].map(a => [a.getAttribute('href').slice(1), a]));
+  let cur = null;
+  const place = () => {
+    if (!cur || !cur.offsetWidth) { ind.style.opacity = 0; return; }
+    const pad = parseFloat(getComputedStyle(cur).paddingLeft) || 0;
+    const first = ind.style.opacity !== '1';
+    if (first) ind.style.transition = 'opacity .3s';
+    ind.style.width = (cur.offsetWidth - 2 * pad) + 'px';
+    ind.style.transform = `translateX(${cur.offsetLeft + pad}px)`;
+    ind.style.opacity = 1;
+    if (first) requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.transition = ''; }));
+  };
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const a = links.get(e.target.id) || null;
+    if (a === cur) return;
+    if (cur) cur.classList.remove('on');
+    cur = a;
+    if (cur) cur.classList.add('on');
+    place();
+  }), { rootMargin: '-40% 0px -59% 0px' });
+  ['hero', ...links.keys(), 'contact'].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+  // scroll: progress line, the hero portrait drifting away, app phones floating
+  const heroImg = document.querySelector('.cut img');
+  const pairs = [...document.querySelectorAll('.tile.app .pair')];
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+    nav.style.setProperty('--p', H > 0 ? Math.min(1, y / H).toFixed(4) : 0);
+    if (reduce) return;
+    const hh = hero.offsetHeight, t = Math.min(y, hh);
+    if (heroImg) {
+      heroImg.style.translate = `0 ${(t * .16).toFixed(1)}px`;
+      heroImg.style.opacity = (1 - Math.min(.55, t / hh * .8)).toFixed(3);
+    }
+    pairs.forEach(pr => {
+      const r = pr.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > innerHeight + 100) return;
+      const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      pr.style.translate = `0 ${(k * 22).toFixed(1)}px`;
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', () => { onScroll(); place(); });
+  onScroll();
+
+  // a soft light that follows the cursor inside cards
+  if (fine && !reduce) {
+    let raf = 0, ev = null;
+    addEventListener('pointermove', e => {
+      ev = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const card = ev.target instanceof Element ? ev.target.closest('.tile, .ossg .card') : null;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', Math.round(ev.clientX - r.left) + 'px');
+        card.style.setProperty('--my', Math.round(ev.clientY - r.top) + 'px');
+      });
+    }, { passive: true });
+  }
+
+  const btn = document.getElementById('copy'), mail = document.getElementById('mail');
+  btn.addEventListener('click', () => {
+    const t = 'nomn2002@gmail.com';
+    btn.classList.remove('ok'); void btn.offsetWidth; btn.classList.add('ok');
+    const done = m => { mail.textContent = m; setTimeout(() => { mail.textContent = t; }, 1500); };
+    try { navigator.clipboard.writeText(t).then(() => done('Copied to clipboard'), () => done(t)); } catch (err) { done(t); }
+  });
+}
+</script>
+</body>
+</html>
